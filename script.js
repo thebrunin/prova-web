@@ -17,8 +17,6 @@ function adicionarTarefa() {
         listaTarefas.removeChild(li);
     })
 
-    console.log("input value: ", input.value);
-
     li.innerText = input.value;
     li.classList.add("list-group-item")
     li.style.cursor = "pointer";
@@ -61,3 +59,15 @@ function atualizarLista() {
     }
 }
 
+function limparConcluidas() {
+    while(true) {
+        const concluidas = document
+        .getElementsByClassName("concluida");
+
+        if(concluidas.length > 0) {
+            listaTarefas.removeChild(concluidas.item(0));
+        } else {
+            return;
+        }
+    }
+}
